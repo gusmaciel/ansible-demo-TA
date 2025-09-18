@@ -1,0 +1,13 @@
+- name: Configuração inicial
+  hosts: all #inventario
+  become: true #sudo
+  tasks:
+    - name: Atualizar pacotes
+      apt: #módulo
+        update_cache: yes #sudo apt update
+        upgrade: dist #sudo apt upgrade
+
+    - name: Instalar pacotes básicos
+      apt:
+        name: tree #passando o nome dos pacotes
+        state: present #eles devem estar presentes (precisam ser instalados)
